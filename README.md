@@ -16,13 +16,13 @@ All markup lives in `src/pages/` and is inlined into `index.html` **at build tim
 
 | Partial | What |
 |---|---|
-| `home.html` | Hero card, main nav, social links, legal links |
-| `about.html` | About Me overlay (`#about-me`) |
-| `pricing.html` | Pricing overlay (`#pricing`) |
+| `home.html` | Whole page: header, hero, coaching, steps, pricing, guide signup, about, footer |
 | `imprint.html` | Imprint overlay (`#imprint`) — **placeholder text, must be filled in** |
 | `privacy.html` | Privacy Policy overlay (`#privacy`) — **placeholder text, must be filled in** |
 
-Overlays are `<dialog data-page-dialog>` elements opened by URL hash; routing is in `src/dialog-navigation.ts`. Reference assets by root path (e.g. `/src/assets/hero.webp`) — Vite fingerprints them.
+Overlays are `<dialog data-page-dialog>` elements opened by URL hash; routing is in `src/dialog-navigation.ts`. Reference assets by root path (e.g. `/src/assets/photos/squat.webp`).
+
+The guide signup posts to the Brevo form URL in `VITE_SIGNUP_ENDPOINT` (set in `.env`). Brevo sends the double opt-in and guide emails.
 
 ## Brand
 
