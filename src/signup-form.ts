@@ -4,20 +4,10 @@ export function initializeSignupForm() {
   const form = document.querySelector<HTMLFormElement>('#guide-form')
   const note = document.querySelector('#guide-note')
   const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]')
-  const email = form?.querySelector<HTMLInputElement>('input[type="email"]')
   const success = document.querySelector<HTMLElement>('#guide-success')
-  const successEmail = document.querySelector('#guide-success-email')
-  const again = document.querySelector('#guide-again')
-  if (!form || !note || !button || !email || !success || !successEmail || !again) return
+  if (!form || !note || !button || !success) return
 
   const buttonLabel = button.textContent
-
-  // "Use a different address" brings the empty form back.
-  again.addEventListener('click', () => {
-    success.hidden = true
-    form.hidden = false
-    email.focus()
-  })
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
@@ -32,7 +22,6 @@ export function initializeSignupForm() {
       })
       const result = await response.json()
       if (response.ok && result.success) {
-        successEmail.textContent = email.value
         form.reset()
         form.hidden = true
         success.hidden = false
