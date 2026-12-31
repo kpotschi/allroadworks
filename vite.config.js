@@ -37,4 +37,10 @@ export default defineConfig({
     port: 3000,
   },
   base: '/',
+  build: {
+    rolldownOptions: {
+      // confirmed.html is where Brevo sends people after they confirm their email.
+      input: ['index.html', 'confirmed.html'].map((file) => resolve(import.meta.dirname, file)),
+    },
+  },
 })
