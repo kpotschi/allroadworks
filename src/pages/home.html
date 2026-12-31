@@ -86,8 +86,15 @@
           <button type="submit" class="inline-flex min-h-12 items-center justify-center bg-paprika px-6 text-lg font-bold text-graphite transition-colors hover:bg-chalk focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">Send me the guide</button>
         </div>
         <label class="mt-4 flex gap-3 text-sm leading-relaxed"><input type="checkbox" required class="mt-1 size-4 shrink-0 accent-paprika" /><span>Email me the guide and occasional training tips from Allroad Works. I can unsubscribe at any time. See the <a class="underline" href="#privacy">privacy policy</a>.</span></label>
-        <p id="guide-note" class="mt-3 text-sm font-semibold" role="status"></p>
+        <p id="guide-note" class="mt-4 bg-chalk px-4 py-3 font-semibold text-graphite empty:hidden" role="alert"></p>
       </form>
+      <div id="guide-success" class="mt-8 max-w-lg bg-chalk p-6 text-graphite sm:p-8" tabindex="-1" hidden>
+        <h3 class="text-2xl font-bold leading-tight font-stretch-expanded sm:text-3xl">Check your inbox</h3>
+        <p class="mt-4 text-lg leading-relaxed">We sent a confirmation link to <strong id="guide-success-email" class="block wrap-anywhere"></strong></p>
+        <p class="mt-3 text-lg leading-relaxed">Click it to get the guide.</p>
+        <p class="mt-3 leading-relaxed">Nothing there? Have a look in your spam folder.</p>
+        <button id="guide-again" type="button" class="mt-4 font-semibold underline">Use a different address</button>
+      </div>
     </div>
   </section>
 
